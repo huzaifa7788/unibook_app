@@ -18,6 +18,7 @@ class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController _passwordController = TextEditingController();
 
   bool _isLoading = false;
+  bool _isPasswordVisible = false; // Added for eye button toggle
 
   Future<void> _registerUser() async {
     // RESTRICTION LOGIC: Check all fields
@@ -35,7 +36,7 @@ class _SignupScreenState extends State<SignupScreen> {
           margin: const EdgeInsets.all(20),
         ),
       );
-      return; // Stop the function
+      return;
     }
 
     setState(() { _isLoading = true; });
@@ -153,10 +154,22 @@ class _SignupScreenState extends State<SignupScreen> {
                       const SizedBox(height: 15),
                       TextField(
                         controller: _passwordController,
-                        obscureText: true,
+                        obscureText: !_isPasswordVisible, // Toggle based on state
                         decoration: InputDecoration(
                           labelText: "Password",
                           prefixIcon: const Icon(Icons.lock_outline),
+                          // Eye Icon Button
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                              color: Colors.grey,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _isPasswordVisible = !_isPasswordVisible;
+                              });
+                            },
+                          ),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
                         ),
                       ),

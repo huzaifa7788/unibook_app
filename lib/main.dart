@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
-// Using a relative path to find the file inside your folders
-import 'views/auth/splash_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+import 'views/auth/splash_screen.dart'; // Ensure path is correct
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(UniBookApp());
 }
 
@@ -15,8 +22,7 @@ class UniBookApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: Colors.blueAccent,
       ),
-      // If SplashScreen is red here, hover over it and select 'Import library'
-      home: SplashScreen(),
+      home: const SplashScreen(), // Logic happens inside here
     );
   }
 }
